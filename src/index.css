@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Palette — warm editorial, moved into late-afternoon light */
+  --color-background: #d9c7b6; /* Deepened vanilla canvas */
+  --color-background-charcoal: #e3c4ba; /* Deepened blush */
+  --color-charcoal: #cfb8a6; /* Deepened tan-tinted surface */
+  --color-foreground: #292421; /* Black */
+  --color-muted-foreground: #574a43;
+  --color-accent: #a75f37; /* Copper */
+  --color-accent-foreground: #fdf7f1;
+  --color-ink: #292421;
+  --color-copper: #a75f37;
+  --color-pink: #c48b92;
+  --color-tan: #d6b59f;
+  --color-blush: #f2d6ce;
+  --color-vanilla: #f1e7dd;
+  --color-sage: #7a9e8f;
+  --color-mint: #a8c0ca;
+  --color-border: rgba(41, 36, 33, 0.16);
+
+  /* Aliases kept for readability in older components */
+  --color-sand: #a75f37;
+  --color-clay: #7a9e8f;
+  --color-chestnut: #a75f37;
+  --color-espresso: #292421;
+
+  --background-image-grid: radial-gradient(rgba(41, 36, 33, 0.2) 1px, transparent 1px);
+  --shadow-glass: 0 8px 32px 0 rgba(41, 36, 33, 0.16);
+
+  --animate-blink: blink 1.2s infinite;
+  --animate-float: float 10s ease-in-out infinite;
+  --animate-orbit: orbit 46s linear infinite;
+  --animate-marquee: marquee 34s linear infinite;
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -18px, 0); }
+  }
+
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes marquee {
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: #d9c7b6;
+  color: #292421;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #d9c7b6;
+  background-image:
+    radial-gradient(1000px 620px at 90% -10%, rgba(196, 139, 146, 0.34), transparent 60%),
+    radial-gradient(900px 560px at -8% 8%, rgba(214, 181, 159, 0.46), transparent 60%),
+    radial-gradient(1000px 760px at 50% 115%, rgba(41, 36, 33, 0.14), transparent 65%);
+  color: #292421;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Very narrow screens (folded foldables, small phones): scale the whole
+   rem-based system down a touch so nothing has to fight for room. */
+@media (max-width: 380px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 330px) {
+  html {
+    font-size: 14.25px;
+  }
+}
+
+/* Short landscape viewports (phones on their side, folded devices):
+   the hero should start right away instead of centering a tall block. */
+@media (orientation: landscape) and (max-height: 560px) {
+  #arrival {
+    min-height: auto;
+    padding-top: 6.5rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid #a75f37;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #a75f37;
+  color: #fdf7f1;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #d9c7b6;
+}
+::-webkit-scrollbar-thumb {
+  background: #b08c72;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a75f37;
+}
+
+@layer utilities {
+  /* Editorial outline type */
+  .text-outline {
+    -webkit-text-stroke: 1.5px rgba(41, 36, 33, 0.42);
+    color: transparent;
+  }
+
+  .text-outline-copper {
+    -webkit-text-stroke: 1.5px rgba(167, 95, 55, 0.7);
+    color: transparent;
+  }
+
+  /* Warm paper card used across chapters */
+  .surface-card {
+    position: relative;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(41, 36, 33, 0.17);
+    background: linear-gradient(160deg, #f0e4d7 0%, #e9dacb 55%, #dfccbb 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 30px 60px -40px rgba(41, 36, 33, 0.58);
+  }
+
+  @media (min-width: 640px) {
+    .surface-card {
+      border-radius: 1.5rem;
+    }
+  }
+
+  /* Cursor-following light inside cards (driven by --mx / --my) */
+  .surface-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 0%),
+      rgba(167, 95, 55, 0.1),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+
+  .surface-card:hover::after {
+    opacity: 1;
+  }
+
+  .surface-soft {
+    border-radius: 1rem;
+    border: 1px solid rgba(41, 36, 33, 0.13);
+    background: rgba(238, 225, 212, 0.74);
+  }
+
+  .bloom {
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(circle, currentColor 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Edge fade for marquees */
+  .mask-fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  /* Horizontal filter/tab rails that should scroll without a visible bar */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Animated underline for text links */
+  .link-underline {
+    position: relative;
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: right;
+    background: currentColor;
+    transition: transform 0.35s ease;
+  }
+
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Subtle paper grain */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float,
+  .animate-orbit,
+  .animate-marquee,
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
+}

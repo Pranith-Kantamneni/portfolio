@@ -30,3 +30,19 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Deployment
+
+The site is published to GitHub Pages at
+<https://pranith-kantamneni.github.io/portfolio/>.
+
+Pages serves the `gh-pages` branch, which contains the production build of
+`dist/`. After making changes, publish a new build with:
+
+```bash
+npm run deploy
+```
+
+The script builds the project and force-pushes the output to `gh-pages`.
+Asset URLs are relative (`base: "./"` in `vite.config.ts`), so the build works
+from the `/portfolio/` subpath as well as from a custom domain.
